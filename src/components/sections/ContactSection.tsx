@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import { buttonVariants } from "@/components/ui/button-variants";
 import TextLinkButton from "@/components/ui/TextLinkButton";
@@ -9,25 +9,39 @@ import { contactEmail } from "@/lib/site-links";
 type ContactFormState = {
   name: string;
   email: string;
-  npoName: string;
+  organization: string;
   comment: string;
 };
 
 const INITIAL_STATE: ContactFormState = {
   name: "",
   email: "",
-  npoName: "",
+  organization: "",
   comment: "",
 };
 
-function buildMailto({ name, email, npoName, comment }: ContactFormState) {
-  const to = contactEmail;
-  const subject = `Contact — ${npoName || "NPO"} (${name || "Anonymous"})`;
+type ContactSectionProps = {
+  id?: string;
+  /** Inbox the message is addressed to. */
+  email?: string;
+  organizationLabel?: string;
+  organizationPlaceholder?: string;
+  messagePlaceholder?: string;
+  /** Replaces the default nonprofit-focused intro copy. */
+  intro?: ReactNode;
+};
+
+function buildMailto(
+  { name, email, organization, comment }: ContactFormState,
+  to: string,
+  organizationLabel: string,
+) {
+  const subject = `Contact — ${organization || "NPO"} (${name || "Anonymous"})`;
 
   const body = [
     `Name: ${name || "-"}`,
     `Email: ${email || "-"}`,
-    `NPO name: ${npoName || "-"}`,
+    `${organizationLabel}: ${organization || "-"}`,
     "",
     comment || "-",
   ].join("\n");
@@ -37,16 +51,23 @@ function buildMailto({ name, email, npoName, comment }: ContactFormState) {
   )}&body=${encodeURIComponent(body)}`;
 }
 
-export default function ContactSection() {
+export default function ContactSection({
+  id,
+  email = contactEmail,
+  organizationLabel = "NPO name",
+  organizationPlaceholder = "Organization name",
+  messagePlaceholder = "Tell us about your nonprofit and the challenges you face…",
+  intro,
+}: ContactSectionProps) {
   const [form, setForm] = useState<ContactFormState>(INITIAL_STATE);
   const canSubmit = useMemo(() => {
     // Keep it simple/forgiving: only block if all main fields are blank.
-    return form.name.trim() && form.email.trim() && form.npoName.trim();
+    return form.name.trim() && form.email.trim() && form.organization.trim();
   }, [form]);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailto = buildMailto(form);
+    const mailto = buildMailto(form, email, organizationLabel);
     window.open(mailto, "_blank", "noopener,noreferrer");
   };
 
@@ -55,6 +76,7 @@ export default function ContactSection() {
 
   return (
     <section
+      id={id}
       aria-label="Contact"
       className="relative grid w-full grid-cols-12 gap-0 overflow-hidden bg-[var(--bp-blue)] px-8 py-8"
     >
@@ -82,11 +104,16 @@ export default function ContactSection() {
 
       {/* Intro copy */}
       <p className="col-span-12 text-lg text-white w-full md:w-8/12 pb-24">
-        Send us a short message with your mission and the challenges you face.
-        We'll promptly reach out and schedule a call to chat further.  
-        <span className="text-[var(--secondary-light)]">
-          &nbsp;We're still getting the embedded email running - please use our info email below.
-        </span>
+        {intro ?? (
+          <>
+            Send us a short message with your mission and the challenges you
+            face. We'll promptly reach out and schedule a call to chat further.
+            <span className="text-[var(--secondary-light)]">
+              &nbsp;We're still getting the embedded email running - please use
+              our info email below.
+            </span>
+          </>
+        )}
       </p>
 
       {/* Form — primary fields use flex + gap; section outer grid stays 12-col */}
@@ -124,14 +151,14 @@ export default function ContactSection() {
 
           {/* NPO name — full width */}
           <label className="flex flex-col gap-2">
-            <span className="text-sm text-white">NPO name</span>
+            <span className="text-sm text-white">{organizationLabel}</span>
             <input
-              value={form.npoName}
+              value={form.organization}
               onChange={(e) =>
-                setForm((s) => ({ ...s, npoName: e.target.value }))
+                setForm((s) => ({ ...s, organization: e.target.value }))
               }
               className={inputClass}
-              placeholder="Organization name"
+              placeholder={organizationPlaceholder}
               required
             />
           </label>
@@ -145,19 +172,19 @@ export default function ContactSection() {
                 setForm((s) => ({ ...s, comment: e.target.value }))
               }
               className={`${inputClass} min-h-[160px] resize-y`}
-              placeholder="Tell us about your nonprofit and the challenges you face…"
+              placeholder={messagePlaceholder}
             />
           </label>
 
           {/* Footer row */}
           <div className="flex items-center justify-between gap-4 pt-2">
             <TextLinkButton
-              href={`mailto:${contactEmail}`}
+              href={`mailto:${email}`}
               variant="white"
               size="sm"
-              copyValue={contactEmail}
+              copyValue={email}
             >
-              {contactEmail}
+              {email}
             </TextLinkButton>
 
             <button

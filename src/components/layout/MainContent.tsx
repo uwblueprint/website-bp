@@ -21,6 +21,7 @@ export default function MainContent({
     pathname === "/projects" ||
     pathname === "/join-us" ||
     pathname === "/nonprofits" ||
+    pathname === "/partnerships" ||
     pathname === "/students" ||
     pathname === "/students/alumni" ||
     pathname === "/roles";
