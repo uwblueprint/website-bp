@@ -10,6 +10,10 @@
       "id": "community"
     },
     {
+      "name": "Executive Team (Brand)",
+      "id": "brand"
+    },
+    {
       "name": "Executive Team (Operations)",
       "id": "operations"
     },
@@ -210,13 +214,13 @@
       "name": "Ian Fang",
       "role": "graphic designer",
       "term": 1245,
-      "teams": ["community"],
+      "teams": ["brand"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FF26HEADSHOTS%2Fcropped%2Fian_fang_graphicdesign.png?alt=media&token=bd9123c5-f381-4567-8749-661ddb2cd6ae"
     },
     {
       "name": "Aneeva Murray",
       "role": "marketing director",
-      "term": 1245,
+      "term": 1244,
       "teams": ["community"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FS26HEADSHOTS%2FETEAM_Aneeva%20Murray.png?alt=media&token=638838a8-21ea-4a50-9f50-163e78dc40a3"
     },
@@ -245,14 +249,14 @@
       "name": "Nicholas Souto",
       "role": "graphic designer",
       "term": 1245,
-      "teams": ["community"],
+      "teams": ["brand"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FF26HEADSHOTS%2Fcropped%2FNicholas_Souto_Graphic%20Designer.png?alt=media&token=2dcf30d9-67d5-451d-87e2-9fd8f2df6a28"
     },
     {
       "name": "Cameron Emsley-Drummond",
-      "role": "marketing director",
+      "role": "growth director",
       "term": 1245,
-      "teams": ["community"],
+      "teams": ["brand"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FF26HEADSHOTS%2Fcropped%2FCameron_Emsley-Drummond_Marketing%20Director.png?alt=media&token=b362568a-6f1c-43cd-9db6-6678f8f9d168"
     },
     {
@@ -273,7 +277,7 @@
       "name": "Tristin Tran",
       "role": "graphic designer",
       "term": 1245,
-      "teams": ["community"],
+      "teams": ["brand"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FF26HEADSHOTS%2Fcropped%2FTristin_Tran_Graphic%20Designer.png?alt=media&token=0774436a-a182-4319-a178-b41c384efb09"
     },
     {
@@ -833,28 +837,28 @@
       "name": "Harmony Chen",
       "role": "vp growth",
       "term": 1245,
-      "teams": ["community"],
+      "teams": ["brand"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FF26HEADSHOTS%2Fcropped%2FHarmony_Chen_VPGrowth.png?alt=media&token=8d6f165b-b0be-4b16-b37a-81725d99190a"
     },
     {
       "name": "Charles Huang",
       "role": "growth director",
       "term": 1245,
-      "teams": ["community"],
+      "teams": ["brand"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FF26HEADSHOTS%2Fcropped%2FCharles_Huang_GrowthDirector.png?alt=media&token=71df8931-a260-48ca-8f8e-5608ff2084ed"
     },
     {
       "name": "Alexandra Ang",
       "role": "growth director",
       "term": 1245,
-      "teams": ["community"],
+      "teams": ["brand"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FF26HEADSHOTS%2Fcropped%2FAlexandra_Ang_GrowthDirector.png?alt=media&token=47c80373-1807-4da9-bd7c-f5da206466a6"
     },
     {
       "name": "Sarah Khandoker",
       "role": "photographer",
       "term": 1245,
-      "teams": ["community"],
+      "teams": ["brand"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FF26HEADSHOTS%2Fcropped%2FSarah_Khandoker_Photographer.png?alt=media&token=baf804ac-772f-4a35-a120-a12a635e4357"
     },
     {
@@ -982,13 +986,6 @@
       "term": 1244,
       "teams": ["craft"],
       "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FS26HEADSHOTS%2FHAFB_Wanyun%20Xue.png?alt=media&token=d91675ab-2f2f-41d9-97ee-c90336429ce9"
-    },
-    {
-      "name": "Aneeva Murray",
-      "role": "content strategist",
-      "term": 1244,
-      "teams": ["community"],
-      "img": "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2FS26HEADSHOTS%2FETEAM_Aneeva%20Murray.png?alt=media&token=638838a8-21ea-4a50-9f50-163e78dc40a3"
     },
     {
       "name": "Ashvin Ramgoolam",
