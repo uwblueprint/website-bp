@@ -7,18 +7,10 @@ import * as React from "react";
 
 export type RoleItem = {
   title: string;
-  // Short line shown above the description.
-  tagline?: string;
-  // A single paragraph, or several paragraphs as an array.
-  description: string | string[];
-  responsibilities?: string[];
-  // Defaults to "Responsibilities".
-  responsibilitiesHeading?: string;
-  // Paragraphs shown after the responsibilities list.
-  closing?: string[];
-  keyTraits?: string[];
+  description: string;
+  responsibilities: string[];
+  keyTraits: string[];
   link?: { href: string; label: string };
-  note?: string;
 };
 
 function RoleRow({ role }: { role: RoleItem }) {
@@ -42,56 +34,34 @@ function RoleRow({ role }: { role: RoleItem }) {
 
       {open ? (
         <div id={id} className="pt-2 md:pt-0 md:px-6 pb-6 flex flex-col gap-4">
-          {role.tagline ? <Tag size="sm">{role.tagline}</Tag> : null}
+          <p className="text-md text-[var(--secondary-dark)]">
+            {role.description}
+          </p>
 
-          {(Array.isArray(role.description)
-            ? role.description
-            : [role.description]
-          ).map((paragraph) => (
-            <p key={paragraph} className="text-md text-[var(--secondary-dark)]">
-              {paragraph}
-            </p>
-          ))}
+          <div className="flex flex-col gap-4 pt-2">
+            <Tag size="sm">Responsibilities</Tag>
+            <ul className="flex flex-col gap-1 list-disc list-outside ml-5">
+              {role.responsibilities.map((item) => (
+                <li key={item} className="text-md text-[var(--secondary-dark)]">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          {role.responsibilities && role.responsibilities.length > 0 ? (
-            <div className="flex flex-col gap-4 pt-2">
-              <Tag size="sm">
-                {role.responsibilitiesHeading ?? "Responsibilities"}
-              </Tag>
-              <ul className="flex flex-col gap-1 list-disc list-outside ml-5">
-                {role.responsibilities.map((item) => (
-                  <li
-                    key={item}
-                    className="text-md text-[var(--secondary-dark)]"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
-          {role.closing?.map((paragraph) => (
-            <p key={paragraph} className="text-md text-[var(--secondary-dark)]">
-              {paragraph}
-            </p>
-          ))}
-
-          {role.keyTraits && role.keyTraits.length > 0 ? (
-            <div className="flex flex-col gap-4 pt-2">
-              <Tag size="sm">Key traits</Tag>
-              <ul className="flex flex-col gap-1 list-disc list-outside ml-5">
-                {role.keyTraits.map((trait) => (
-                  <li
-                    key={trait}
-                    className="text-md text-[var(--secondary-dark)]"
-                  >
-                    {trait}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          <div className="flex flex-col gap-4 pt-2">
+            <Tag size="sm">Key Traits</Tag>
+            <ul className="flex flex-col gap-1 list-disc list-outside ml-5">
+              {role.keyTraits.map((trait) => (
+                <li
+                  key={trait}
+                  className="text-md text-[var(--secondary-dark)]"
+                >
+                  {trait}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {role.link ? (
             <a
@@ -102,12 +72,6 @@ function RoleRow({ role }: { role: RoleItem }) {
             >
               {role.link.label}
             </a>
-          ) : null}
-
-          {role.note ? (
-            <p className="text-md text-[var(--secondary-dark)] italic">
-              {role.note}
-            </p>
           ) : null}
         </div>
       ) : null}
