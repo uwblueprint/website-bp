@@ -16,11 +16,11 @@ const ROLE_PRIORITY = new Map<string, number>([
   ["co-president", 0],
   ["director lead", 0],
   ["vp engineering", 1],
-  ["vp design", 2],
-  ["vp product", 3],
+  ["vp product", 2],
+  ["vp design", 3],
   ["vp scoping", 4],
   // Community, in the team sheet's function order, each VP ahead of their directors
-  ["vp internal logistics", 5],
+  ["vp internal", 5],
   ["vp culture", 6],
   ["culture director", 7],
   ["vp events", 8],
@@ -32,9 +32,7 @@ const ROLE_PRIORITY = new Map<string, number>([
   ["vp talent", 14],
   ["vp growth", 15],
   ["growth director", 16],
-  ["marketing director", 17],
   // Club support
-  ["finance coordinator", 18],
   ["content strategist", 19],
   ["user researcher", 20],
   ["internal operations lead", 21],
@@ -51,16 +49,10 @@ const ROLE_PRIORITY = new Map<string, number>([
   ["design mentor", 30],
   ["developer", 31],
   ["developer mentor", 32],
-  // Support — kept above the unknown-role fallback (100) so it always sorts last
-  ["technical mentor", 200],
-  ["product mentor", 201],
-  ["graphic design mentor", 202],
 ]);
 
 function rolePriority(role: string): number {
-  let r = role.toLowerCase();
-  if (r.includes("&")) r = r.split("&")[0].trim();
-  return ROLE_PRIORITY.get(r) ?? 100;
+  return ROLE_PRIORITY.get(role.toLowerCase()) ?? 100;
 }
 
 function buildTeams(): { teamName: string; students: Student[] }[] {
@@ -101,7 +93,12 @@ function buildTeams(): { teamName: string; students: Student[] }[] {
   for (const team of membersData.teams) {
     const group = teamGroups[team.name];
     if (group) {
-      group.sort((a, b) => rolePriority(a.role) - rolePriority(b.role));
+      // Same role on the same team: alphabetical by name
+      group.sort(
+        (a, b) =>
+          rolePriority(a.role) - rolePriority(b.role) ||
+          a.student.name.localeCompare(b.student.name),
+      );
       orderedTeams.push({
         teamName: team.name,
         students: group.map((g) => g.student),
@@ -130,7 +127,6 @@ export default function StudentsPage() {
       ))}
 
       <div className="pt-12 md:py-12 bg-primary-light">
- 
         <div className="grid w-full grid-cols-12 gap-0 px-8">
           <div className="col-span-12 text-xl lowercase text-[var(--bp-blue)] pb-8">
             <Link href="/students/alumni" className="inline-block">

@@ -2,13 +2,12 @@ import React, { useState } from "react";
 import HeadshotCard from "@components/headshots/HeadshotCard";
 import {
   get_current_members,
-  get_previous_members,
-  get_old_members,
   get_term,
-  sort_members,
+  merge_term_into_people,
   extractInfoFromUrl,
   normalizeRole,
   doesMemberExist,
+  findExistingMember,
   TEAMS,
   DEFAULT_PHOTO,
   Member,
@@ -27,18 +26,6 @@ const Headshots: React.FC = () => {
       isDuplicate: false,
     },
   ]);
-  const previousTermMembers = get_previous_members(currentTerm);
-
-  const findExistingMember = (name: string): Member | null => {
-    if (!name.trim()) return null;
-    const trimmedName = name.trim().toLowerCase();
-    return (
-      previousTermMembers.find(
-        (member) => member.name.toLowerCase() === trimmedName,
-      ) || null
-    );
-  };
-
   const createEmptyMember = () => ({
     name: "",
     role: "",
@@ -67,7 +54,7 @@ const Headshots: React.FC = () => {
 
           if (updatedMember.name !== undefined) {
             const isDuplicate = updatedMember.name.trim()
-              ? doesMemberExist(updatedMember.name, previousTermMembers)
+              ? doesMemberExist(updatedMember.name)
               : false;
             newMember.isDuplicate = isDuplicate;
           }
@@ -100,7 +87,7 @@ const Headshots: React.FC = () => {
     const updates: Partial<Member> = {
       img: url,
       isDuplicate: extractedInfo?.name
-        ? doesMemberExist(extractedInfo.name, previousTermMembers)
+        ? doesMemberExist(extractedInfo.name)
         : false,
     };
 
@@ -137,19 +124,16 @@ const Headshots: React.FC = () => {
       return;
     }
 
-    const oldMembers = get_old_members(validList, currentTerm);
-    const newMembers = validList.map((member) => ({
-      name: member.name,
+    const termRows = validList.map((member) => ({
+      ...member,
       role: normalizeRole(member.role),
       term: currentTerm,
-      teams: member.teams,
-      img: member.img,
     }));
 
     const updatedMembersJson = {
       term: currentTerm,
       teams: TEAMS,
-      members: sort_members([...oldMembers, ...newMembers]),
+      members: merge_term_into_people(currentTerm, termRows),
     };
 
     try {

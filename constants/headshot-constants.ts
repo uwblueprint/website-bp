@@ -2,6 +2,22 @@ import members from "./members.json";
 
 // TYPE & CONSTANT EXPORTS ============================================
 
+// a role someone held in one term
+type RoleEntry = {
+  term: number;
+  role: string;
+  teams: string[];
+};
+
+// one entry per person in members.json, history has every role they held
+type Person = {
+  name: string;
+  // most recent headshot
+  img: string;
+  history: RoleEntry[];
+};
+
+// one role in one term, used by the members page and /headshots
 export type Member = {
   name: string;
   role: string;
@@ -14,7 +30,7 @@ export type Member = {
 export const DEFAULT_PHOTO =
   "https://firebasestorage.googleapis.com/v0/b/uw-blueprint.appspot.com/o/img%2Fdefault.png?alt=media&token=fe95cc90-ba2b-4c04-a808-0f903cc8b519";
 
-export const teamsMap = {
+const teamsMap = {
   // EXEC TEAM ROLES
   president: ["pres", "president"],
   "co-president": ["co-pres", "co-president"],
@@ -29,7 +45,6 @@ export const teamsMap = {
   "vp external": ["vpx", "vp external"],
   "vp communications": ["vpc", "vp communications"],
   "vp finance": ["vpf", "vp finance"],
-  "finance coordinator": ["fc", "finance coordinator"],
   "vp talent": ["vpt", "vp talent"],
 
   // CLUB SUPPORT ROLES
@@ -44,58 +59,137 @@ export const teamsMap = {
   "product manager": ["pm", "product manager"],
   "project mentor": ["mentor", "project mentor"],
   designer: ["designer", "design"],
-  "design engineer": ["de", "design engineer"],
   "design mentor": ["dm", "design mentor"],
   developer: ["dev", "developer"],
   "developer mentor": ["dev mentor", "developer mentor"],
 };
-// MEMBR EXPORTS ======================================================
+// MEMBER EXPORTS =====================================================
 
-export const sort_members = (members: Member[]): Member[] => {
-  // by term number
-  return members.sort((a, b) => {
-    if (a.term !== b.term) {
-      return b.term - a.term;
-    }
-    // if term is same, sort by team name
-    const teamA = (a.teams[0] || "").toLowerCase();
-    const teamB = (b.teams[0] || "").toLowerCase();
-    if (teamA < teamB) return -1;
-    if (teamA > teamB) return 1;
-    return 0;
-  });
+const PEOPLE: Person[] = members.members as Person[];
+
+const lastTerm = (person: Person): number =>
+  Math.max(-Infinity, ...person.history.map((entry) => entry.term));
+
+const nameKey = (name: string): string =>
+  name.trim().replace(/\s+/g, " ").toLowerCase();
+
+// if two people share a name, use the most recent one
+const findByName = (people: Person[], name: string): Person | undefined =>
+  people
+    .filter((p) => nameKey(p.name) === nameKey(name))
+    .sort((a, b) => lastTerm(b) - lastTerm(a))[0];
+
+const toMember = (person: Person, entry: RoleEntry): Member => ({
+  name: person.name,
+  role: entry.role,
+  term: entry.term,
+  teams: entry.teams,
+  img: person.img,
+});
+
+// alumni title order, anything not listed falls back to the most recent role
+const ALUMNI_TITLE_ORDER = [
+  (r: string) => r === "president",
+  (r: string) => r === "co-president",
+  (r: string) => ["vp engineering", "vp product", "vp design"].includes(r),
+];
+
+const titleOrder = (role: string): number => {
+  const i = ALUMNI_TITLE_ORDER.findIndex((test) => test(role.toLowerCase()));
+  return i === -1 ? ALUMNI_TITLE_ORDER.length : i;
 };
 
-// get members of the current term
+// ties go to the most recent role, then whichever is listed first
+const get_alumni_title = (person: Person): string => {
+  const [chosen] = [...person.history].sort(
+    (a, b) => titleOrder(a.role) - titleOrder(b.role) || b.term - a.term,
+  );
+  return chosen?.role ?? "";
+};
+
+// get every role in the given term, grouped by team
 export const get_current_members = (curr_term: number): Member[] => {
-  return sort_members(
-    members.members.filter((member) => member.term === curr_term),
-  );
+  return PEOPLE.flatMap((person) =>
+    person.history
+      .filter((entry) => entry.term === curr_term)
+      .map((entry) => toMember(person, entry)),
+  ).sort((a, b) => (a.teams[0] || "").localeCompare(b.teams[0] || ""));
 };
 
-// previosou 2 terms
-export const get_previous_members = (curr_term: number): Member[] => {
-  const previousTerm1 = curr_term - 1;
-  const previousTerm2 = curr_term - 2;
-  return members.members.filter(
-    (member) => member.term === previousTerm1 || member.term === previousTerm2,
-  );
-};
-
-// old ass people
-export const get_old_members = (
-  curr_members: Member[],
+// get alumni (no role in the current term), sorted by last term then name
+export const get_alumni = (
   curr_term: number,
-): Member[] => {
-  const oldMembers = members.members.filter((member) => {
-    if (member.term < curr_term - 2) {
-      return true;
+): { person: Person; title: string }[] => {
+  return PEOPLE.filter((p) => p.history.length > 0 && lastTerm(p) < curr_term)
+    .sort((a, b) => lastTerm(b) - lastTerm(a) || a.name.localeCompare(b.name))
+    .map((person) => ({ person, title: get_alumni_title(person) }));
+};
+
+// find a person by name and get their latest role
+export const findExistingMember = (name: string): Member | null => {
+  if (!name.trim()) return null;
+  const person = findByName(PEOPLE, name);
+  if (!person || person.history.length === 0) return null;
+  const latest = [...person.history].sort((a, b) => b.term - a.term)[0];
+  return toMember(person, latest);
+};
+
+export const doesMemberExist = (name: string): boolean =>
+  findExistingMember(name) !== null;
+
+// for /headshots: replace this term's roles with termRows, other terms are kept
+export const merge_term_into_people = (
+  curr_term: number,
+  termRows: Member[],
+): Person[] => {
+  const people: Person[] = PEOPLE.map((p) => ({
+    ...p,
+    history: [...p.history],
+  }));
+  const updated = new Set<Person>();
+
+  for (const row of termRows) {
+    let person = findByName(people, row.name);
+    if (!person) {
+      person = { name: row.name.trim(), img: row.img, history: [] };
+      people.push(person);
     }
-    return !curr_members
-      .map((h) => h.name.toLowerCase())
-      .includes(member.name.toLowerCase());
-  });
-  return oldMembers;
+    const hasPhoto = !!row.img && row.img !== DEFAULT_PHOTO;
+
+    if (!updated.has(person)) {
+      // clear their old roles for this term
+      person.history = person.history.filter((e) => e.term !== curr_term);
+      updated.add(person);
+      // first headshot this term becomes their img
+      if (hasPhoto && curr_term >= members.term) person.img = row.img;
+    }
+
+    person.history.push({
+      term: curr_term,
+      role: row.role,
+      teams: row.teams,
+    });
+  }
+
+  // anyone not in termRows loses their roles for this term
+  for (const person of people) {
+    if (!updated.has(person)) {
+      person.history = person.history.filter((e) => e.term !== curr_term);
+    }
+  }
+
+  // sort by last term, then name
+  return people
+    .filter((person) => person.history.length > 0)
+    .map((person) => ({
+      ...person,
+      history: [...person.history].sort((a, b) => b.term - a.term),
+    }))
+    .sort(
+      (a, b) =>
+        lastTerm(b) - lastTerm(a) ||
+        a.name.toLowerCase().localeCompare(b.name.toLowerCase()),
+    );
 };
 
 export const get_term = (): number => {
@@ -152,27 +246,4 @@ export const normalizeRole = (role: string): string => {
   }
 
   return role.toLowerCase();
-};
-
-export const doesMemberExist = (
-  name: string,
-  previousTermMembers: Member[],
-): boolean => {
-  if (!name.trim()) return false;
-  return previousTermMembers.some(
-    (member) => member.name.toLowerCase() === name.toLowerCase(),
-  );
-};
-
-export const findExistingMember = (
-  name: string,
-  previousMembers: Member[],
-): Member | null => {
-  if (!name.trim()) return null;
-  const trimmedName = name.trim().toLowerCase();
-  return (
-    previousMembers.find(
-      (member) => member.name.toLowerCase() === trimmedName,
-    ) || null
-  );
 };
