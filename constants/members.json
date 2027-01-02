@@ -14,8 +14,8 @@
       "id": "brand"
     },
     {
-      "name": "Operations",
-      "id": "operations"
+      "name": "Systems",
+      "id": "systems"
     },
     {
       "name": "EnRoute 2 Success",
@@ -105,7 +105,7 @@
         {
           "term": 1245,
           "role": "builder in residence",
-          "teams": ["operations"]
+          "teams": ["systems"]
         }
       ]
     },
@@ -440,7 +440,7 @@
         {
           "term": 1245,
           "role": "builder in residence",
-          "teams": ["operations"]
+          "teams": ["systems"]
         }
       ]
     },
@@ -685,7 +685,7 @@
         {
           "term": 1245,
           "role": "builder in residence",
-          "teams": ["operations"]
+          "teams": ["systems"]
         }
       ]
     },
@@ -817,8 +817,8 @@
       "history": [
         {
           "term": 1245,
-          "role": "vp strategic operations",
-          "teams": ["operations"]
+          "role": "vp systems",
+          "teams": ["systems"]
         }
       ]
     },
@@ -887,7 +887,7 @@
         {
           "term": 1245,
           "role": "builder in residence",
-          "teams": ["operations"]
+          "teams": ["systems"]
         }
       ]
     },
@@ -1597,7 +1597,7 @@
         {
           "term": 1245,
           "role": "builder in residence",
-          "teams": ["operations"]
+          "teams": ["systems"]
         }
       ]
     },

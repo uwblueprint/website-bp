@@ -34,6 +34,7 @@ const RENAMED_ROLES: Record<string, string> = {
   "Content Strategist": "Marketing Director",
   "Sponsorships Director": "Partnerships Director",
   "VP Project Scoping": "VP Scoping",
+  "VP Strategic Operations": "VP Systems",
   "Project Developer": "Developer",
   "Design Ops": "DesignOps",
 };
