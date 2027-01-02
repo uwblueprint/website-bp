@@ -346,22 +346,22 @@ const BRAND: RoleItem[] = [
   },
 ];
 
-const OPERATIONS: RoleItem[] = [
+const SYSTEMS: RoleItem[] = [
   {
-    title: "VP Strategic Operations",
+    title: "VP Systems",
     description:
-      "You’ll own how Blueprint operates, including the work that falls between teams. Leading the Builders in Residence, you’ll set the direction for the internal tools and processes our teams rely on.",
+      "You’ll own the systems that keep Blueprint running, including our internal tools and the processes our teams share. Leading the Builders in Residence, you’ll set the direction for what we build and how we improve the way we work.",
     responsibilities: [
-      "Streamline workflows that span multiple teams.",
-      "Improve how shared requests, inboxes, and approvals are managed.",
-      "Create lightweight processes and systems that give teams clarity without unnecessary overhead.",
-      "Identify where better tools or automation would help, and scope the highest-impact projects for the Builders in Residence.",
+      "Identify opportunities to build new tools and automate repetitive work.",
+      "Scope and prioritize projects with the Builders in Residence, and give feedback on what they build.",
+      "Streamline workflows that span multiple teams, including shared requests, inboxes, and approvals.",
+      "Create lightweight processes that give teams clarity without unnecessary overhead.",
       "Document how recurring work gets done and who is responsible for it.",
     ],
     keyTraits: [
       "Highly organized, proactive, and quick to notice how things could work more smoothly.",
       "Skilled at bringing structure to ambiguous problems.",
-      "Strong sense of ownership and follow-through.",
+      "Curious about new tools and how they could improve the way teams work.",
     ],
   },
   {
@@ -521,9 +521,9 @@ export default function RolesPage() {
       />
 
       <RolesSection
-        id="operations"
-        groupName="operations"
-        roles={OPERATIONS}
+        id="systems"
+        groupName="systems"
+        roles={SYSTEMS}
         className="pt-0"
       />
 

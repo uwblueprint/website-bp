@@ -41,8 +41,8 @@ const ROLE_PRIORITY = new Map<string, number>([
   ["videographer", 24],
   ["vp graphic design", 25],
   ["graphic designer", 26],
-  // Operations
-  ["vp strategic operations", 27],
+  // Systems
+  ["vp systems", 27],
   ["builder in residence", 28],
   // Project teams
   ["technical lead", 29],
